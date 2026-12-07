@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layanan Surat — Gampong Meulu Indah (Demo)</title><meta name="description" content="Simulasi pengajuan surat gampong secara daring. Data tersimpan hanya di browser."><meta name="theme-color" content="#1e3b2f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="notice"><b>Situs demonstrasi</b> — Gampong Meulu Indah adalah desa fiktif. Bukan situs resmi pemerintah; seluruh data adalah data contoh.</p>
+<header class="header"><nav class="wrap nav" aria-label="Utama">
+  <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1e3b2f"/><path d="M8 21 20 10l12 11" fill="none" stroke="#d99a2b" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 20v10h16V20" fill="none" stroke="#f7f1e3" stroke-width="2.2"/><path d="M18 30v-5h4v5" fill="#d99a2b"/></svg><span><strong>Gampong Meulu Indah</strong><small>Portal Informasi Gampong</small></span></a>
+  <ul class="links" id="links"><li><a href="index.html#profil">Profil</a></li><li><a href="index.html#statistik">Statistik</a></li><li><a href="index.html#berita">Berita</a></li><li><a href="index.html#umkm">UMKM</a></li><li><a href="layanan.html" aria-current="page">Layanan</a></li></ul>
+  <a class="btn gold" href="layanan.html">Ajukan surat</a>
+  <button class="burger" aria-label="Menu" aria-controls="links" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav></header>
+<main>
+<section class="page-hero"><div class="wrap">
+  <span class="eyebrow">Layanan daring</span>
+  <h1>Ajukan surat dari rumah.</h1>
+  <p>Isi formulir, simpan nomor tiket, lalu ambil surat di kantor keuchik. Ini adalah simulasi — tidak ada data yang dikirim ke server, dan jangan memasukkan NIK atau data pribadi asli.</p>
+</div></section>
+<div class="wrap svc-layout">
+  <div class="card" id="apply">
+    <h2>Formulir pengajuan</h2><p>Kolom bertanda * wajib diisi.</p>
+    <div class="steps-n" aria-hidden="true"><span class="on"></span><span class="on" id="st2"></span><span id="st3"></span></div>
+    <form id="req-form" novalidate>
+      <fieldset style="border:0;padding:0;margin:0"><legend class="sr">Jenis surat</legend>
+      <div class="types">
+        <label><input type="radio" name="jenis" value="domisili" checked><span><b>Keterangan domisili</b><small>Bukti tempat tinggal</small></span></label>
+        <label><input type="radio" name="jenis" value="usaha"><span><b>Keterangan usaha</b><small>Untuk pelaku UMKM</small></span></label>
+        <label><input type="radio" name="jenis" value="pengantar"><span><b>Surat pengantar</b><small>Ke instansi lain</small></span></label>
+        <label><input type="radio" name="jenis" value="tidak-mampu"><span><b>Keterangan tidak mampu</b><small>Bantuan pendidikan/kesehatan</small></span></label>
+      </div></fieldset>
+      <div class="grid2">
+        <div class="field"><label for="nama">Nama lengkap *</label><input id="nama" name="nama" autocomplete="off"><span class="msg"></span></div>
+        <div class="field"><label for="dusun">Dusun *</label><select id="dusun" name="dusun"><option value="">Pilih dusun</option><option>Dusun Melati</option><option>Dusun Seulanga</option><option>Dusun Jeumpa</option><option>Dusun Kenanga</option></select><span class="msg"></span></div>
+        <div class="field"><label for="hp">Nomor HP *</label><input id="hp" name="hp" inputmode="numeric" placeholder="08xx" autocomplete="off"><span class="hint">Gunakan nomor contoh, mis. 081200000000</span><span class="msg"></span></div>
+        <div class="field"><label for="ambil">Tanggal ambil *</label><input id="ambil" name="ambil" type="date"><span class="msg"></span></div>
+        <div class="field full"><label for="keperluan">Keperluan *</label><textarea id="keperluan" name="keperluan" rows="3" placeholder="Contoh: persyaratan pendaftaran sekolah anak"></textarea><span class="msg"></span></div>
+      </div>
+      <div class="form-foot"><small>Simulasi: data hanya disimpan di browser ini.</small><button class="btn" type="submit">Kirim pengajuan →</button></div>
+    </form>
+  </div>
+  <aside class="card" id="lacak">
+    <h2>Lacak pengajuan</h2><p>Masukkan nomor tiket untuk melihat status.</p>
+    <form class="track-form" id="track-form"><label class="sr" for="tiket">Nomor tiket</label><input id="tiket" placeholder="MI-XXXXX"><button class="btn" type="submit">Cek</button></form>
+    <div class="track-result" id="track-result" aria-live="polite"></div>
+    <h3 style="font-size:1rem;color:var(--forest);margin:1rem 0 .6rem">Pengajuan di perangkat ini</h3>
+    <ul class="req-list" id="req-list"></ul>
+  </aside>
+</div></main>
+<div class="motif" aria-hidden="true"></div>
+<footer class="footer"><div class="wrap">
+  <div><a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1e3b2f"/><path d="M8 21 20 10l12 11" fill="none" stroke="#d99a2b" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 20v10h16V20" fill="none" stroke="#f7f1e3" stroke-width="2.2"/><path d="M18 30v-5h4v5" fill="#d99a2b"/></svg><span><strong>Gampong Meulu Indah</strong><small>Kecamatan Contoh · Kabupaten Contoh</small></span></a>
+  <p style="margin-top:1rem;max-width:40ch">Portal informasi gampong untuk warga: kabar terbaru, potensi UMKM, dan pengajuan surat secara daring.</p></div>
+  <div><h4>Jelajahi</h4><ul><li><a href="index.html#profil">Profil gampong</a></li><li><a href="index.html#berita">Berita</a></li><li><a href="index.html#umkm">UMKM</a></li><li><a href="index.html#agenda">Agenda</a></li></ul></div>
+  <div><h4>Layanan</h4><ul><li><a href="layanan.html">Pengajuan surat</a></li><li><a href="layanan.html#lacak">Lacak pengajuan</a></li><li>Senin–Jumat, 08.00–16.00</li></ul></div>
+  <div class="legal"><span>© 2026 Proyek portofolio Rizkan Aziz · data &amp; nama fiktif</span><span>Foto: Unsplash (Unsplash License)</span></div>
+</div></footer>
+<script src="app.js"></script>
+</body></html>
