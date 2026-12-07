@@ -4,7 +4,7 @@ A village information portal (in Bahasa Indonesia) for **Gampong Meulu Indah**, 
 
 ![Screenshot](docs/desktop-01-home.png)
 
-**Live demo:** not deployed yet. GitHub Pages is planned.
+**Live demo:** [https://rizkan-jpeg.github.io/gampong-digital/](https://rizkan-jpeg.github.io/gampong-digital/)
 
 ## Features
 
@@ -25,7 +25,7 @@ HTML · CSS · vanilla JavaScript · Google Fonts (Bricolage Grotesque, Plus Jak
 ## Run locally
 
 ```bash
-git clone https://github.com/<your-username>/gampong-digital.git
+git clone https://github.com/rizkan-jpeg/gampong-digital.git
 cd gampong-digital
 python3 -m http.server 8000
 ```
